@@ -1,0 +1,1 @@
+# Django apps - reporting - initialisation

@@ -1,0 +1,42 @@
+# Django REST Framework - Backend pour QR-Maintenance Universitaire
+# ============================================================================
+# Dépendances Python avec versions vérifiées pour compatibilité.
+# Installer avec : pip install -r requirements.txt
+# ============================================================================
+
+# Core Django
+Django>=5.1,<6.0
+pytz>=2024.2
+
+# Web framework & API
+djangorestframework>=3.15,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+
+# Base de données PostgreSQL
+psycopg[binary]>=3.2,<4.0
+
+# Gestion des variables d'environnement
+django-environ>=0.11,<1.0
+
+# CORS & sécurité
+django-cors-headers>=4.6,<5.0
+django-filter>=24.3,<25.0
+
+# Documentation API
+drf-spectacular>=0.27,<1.0
+
+
+# Génération QR codes
+qrcode>=7.4,<8.0
+Pillow>=10.4,<11.0
+
+# Génération de documents (PDF, Excel)
+reportlab>=4.0,<5.0
+openpyxl>=3.1,<4.0
+
+# Tests
+pytest>=8.2,<9.0
+pytest-django>=4.9,<5.0
+
+# Débogage & développement (non inclus en production)
+# django-debug-toolbar>=4.0,<5.0

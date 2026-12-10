@@ -1,0 +1,28 @@
+# Le backend Django reste en local : il ne doit jamais être envoyé à Vercel.
+backend/
+
+# Secrets et environnements locaux (les variables sont définies dans Vercel)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Dépendances et artefacts de build locaux
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.log
+
+# Python / base de données locale
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.sqlite3
+
+# Divers
+*.tsbuildinfo
+.DS_Store

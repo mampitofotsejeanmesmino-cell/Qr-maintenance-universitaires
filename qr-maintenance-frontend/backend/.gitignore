@@ -1,0 +1,34 @@
+# QWERTY
+
+SSH
+
+# Python
+
+# Django
+
+#.env
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Environments
+.venv
+venv
+env
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# Database
+*.db
+*.sqlite3
+
+# Generated migrations
+migrations/__pycache__/
