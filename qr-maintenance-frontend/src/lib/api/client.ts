@@ -12,7 +12,12 @@ type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
  */
 export const api = axios.create({
   baseURL: API_URL,
-  headers: { "Content-Type": "application/json" },
+  headers: {
+    "Content-Type": "application/json",
+    // Neutralise la page d'avertissement de ngrok gratuit qui, sinon, renvoie
+    // du HTML à la place du JSON pour les appels API.
+    "ngrok-skip-browser-warning": "true",
+  },
   timeout: 30_000,
 });
 
@@ -50,7 +55,12 @@ async function rafraichirJeton(): Promise<string> {
   const { data } = await axios.post<{ access: string; refresh?: string }>(
     `${API_URL.replace(/\/$/, "")}${endpoints.auth.refresh}`,
     { refresh },
-    { headers: { "Content-Type": "application/json" } },
+    {
+      headers: {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "true",
+      },
+    },
   );
   localStorage.setItem(STORAGE_KEYS.token, data.access);
   if (data.refresh) localStorage.setItem(STORAGE_KEYS.refreshToken, data.refresh);
