@@ -179,11 +179,19 @@ class PanneViewSet(viewsets.ModelViewSet):
             'priorite': request.data.get('gravite', 'moyenne'),
         })
         if serializer.is_valid():
+            email_visiteur = (request.data.get('email') or '').strip()
+            declarant = request.user if (request.user and request.user.is_authenticated) else None
+            if declarant is None and email_visiteur:
+                declarant = (
+                    User.objects.filter(email__iexact=email_visiteur, is_active=True)
+                    .order_by('id')
+                    .first()
+                )
             panne = serializer.save(
                 equipement=equipement,
-                declarant=None,
+                declarant=declarant,
                 nom_declarant_visiteur=request.data.get('nom', ''),
-                email_declarant_visiteur=request.data.get('email', ''),
+                email_declarant_visiteur=email_visiteur,
             )
             if equipement.statut == 'en_service':
                 equipement.statut = 'en_panne'

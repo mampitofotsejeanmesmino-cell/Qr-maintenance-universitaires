@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Camera, Loader2, Send } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -31,6 +32,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { createSignalementVisiteur } from "@/lib/api/pannes";
+import { queryKeys } from "@/lib/query-keys";
 import { ETAT_LABELS, GRAVITE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { useEquipement } from "@/lib/hooks/use-equipements";
@@ -93,6 +95,7 @@ export default function SignalerPannePage() {
 function SignalerPanneContent() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const id = Number(params.id);
   const { data: equipement, isLoading, isError, refetch } = useEquipement(id);
   const [enCours, setEnCours] = useState(false);
@@ -113,6 +116,9 @@ function SignalerPanneContent() {
     setEnCours(true);
     try {
       await createSignalementVisiteur({ equipementId: id, ...values });
+      queryClient.invalidateQueries({ queryKey: ["pannes"] });
+      queryClient.invalidateQueries({ queryKey: ["equipements"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.statistiques });
       toast.success(
         "Votre signalement a bien été envoyé au service de maintenance.",
       );
